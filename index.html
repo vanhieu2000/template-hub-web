@@ -44,6 +44,7 @@
         <button type="button" class="nav-pill active" data-tab="gallery" id="tabGallery">Thư viện</button>
         <button type="button" class="nav-pill" data-tab="favorites" id="tabFavorites">Yêu thích (<span id="favCount">0</span>)</button>
         <button type="button" class="nav-pill" data-tab="sources" id="tabSources">Nguồn (15)</button>
+        <button type="button" class="nav-pill" data-tab="hosting" id="tabHosting">Domain &amp; Host</button>
         <button type="button" class="icon-btn" id="themeToggle" title="Chuyển Sáng/Tối" aria-label="Chuyển Sáng/Tối">
           <span class="theme-sun">☀️</span><span class="theme-moon">🌙</span>
         </button>
@@ -69,6 +70,8 @@
       <div class="quick-chips" id="quickChips" role="group" aria-label="Lọc nhanh theo nhu cầu">
         <button type="button" class="chip active" data-chip="all">Tất cả</button>
         <button type="button" class="chip" data-chip="zip">⚡ Chỉ Tải ZIP 1 click</button>
+        <button type="button" class="chip" data-chip="wordpress">🟦 WordPress (cài ngay)</button>
+        <button type="button" class="chip" data-chip="html">📄 HTML / Bootstrap (cPanel)</button>
         <button type="button" class="chip" data-chip="ecommerce">🛒 Bán hàng (E-commerce)</button>
         <button type="button" class="chip" data-chip="admin">📊 Quản lý / POS / Admin</button>
         <button type="button" class="chip" data-chip="business">🏢 Kinh doanh / Công ty</button>
@@ -134,6 +137,15 @@
       </div>
       <div class="sources-grid" id="sourcesGrid"></div>
     </section>
+
+    <!-- Hosting & Domain View -->
+    <section id="hostingSection" hidden>
+      <div class="section-intro">
+        <h2>Nguồn mua Domain &amp; Hosting tối ưu (VN &amp; Quốc tế)</h2>
+        <p id="hostingNote">Mở nhanh nhà cung cấp uy tín để đăng ký tên miền, thuê host WordPress/cPanel hoặc deploy tĩnh miễn phí cho khách hàng.</p>
+      </div>
+      <div id="hostingGroups"></div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -159,6 +171,8 @@
           <p class="modal-desc" id="mDesc"></p>
 
           <div class="license-box" id="mLicenseBox"></div>
+
+          <div class="publish-box" id="mPublishBox"></div>
 
           <div class="modal-actions" id="mActions"></div>
 

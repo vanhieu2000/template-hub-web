@@ -1,0 +1,152 @@
+{
+  "note": "Giá tham khảo cập nhật 2026 — có thể thay đổi theo chương trình khuyến mãi từng thời điểm. Luôn kiểm tra giá gia hạn trước khi mua.",
+  "groups": [
+    {
+      "id": "domain",
+      "title": "1. Đăng ký Tên miền (Domain) uy tín, gia hạn rẻ",
+      "desc": "Ưu tiên nơi giá gia hạn minh bạch, miễn phí ẩn thông tin WHOIS và quản lý DNS nhanh.",
+      "items": [
+        {
+          "name": "Cloudflare Registrar",
+          "badge": "Rẻ nhất dài hạn",
+          "badgeCls": "badge-green",
+          "price": ".com ~$9.15 – $10.44 / năm (giá gốc)",
+          "bestFor": "Mua .com/.net/.org/.dev giá vốn, DNS & SSL nhanh nhất. Bắt buộc dùng DNS Cloudflare.",
+          "pros": "Không tăng giá gia hạn, miễn phí WHOIS Privacy, bảo mật DNSSEC.",
+          "url": "https://www.cloudflare.com/products/registrar/"
+        },
+        {
+          "name": "Spaceship",
+          "badge": "Giao diện mới & rẻ",
+          "badgeCls": "badge-green",
+          "price": ".com gia hạn ~$9.98 / năm",
+          "bestFor": "Đăng ký tên miền tự do trỏ DNS đi bất kỳ host nào (cPanel, AZDIGI, Vercel...).",
+          "pros": "Thuộc Namecheap nhưng rẻ hơn, không chèn upsell khó chịu, miễn phí WHOIS.",
+          "url": "https://www.spaceship.com/"
+        },
+        {
+          "name": "Porkbun",
+          "badge": "Hỗ trợ tốt & uy tín",
+          "badgeCls": "badge-blue",
+          "price": ".com gia hạn ~$10.99 / năm",
+          "bestFor": "Người làm nhiều domain khách hàng cần minh bạch giá và hỗ trợ dễ chịu.",
+          "pros": "Giá ổn định, miễn phí WHOIS & SSL, hỗ trợ đổi nameserver tự do.",
+          "url": "https://porkbun.com/"
+        },
+        {
+          "name": "Namecheap",
+          "badge": "Hỗ trợ 24/7",
+          "badgeCls": "badge-gray",
+          "price": ".com gia hạn ~$13.98 – $15 / năm",
+          "bestFor": "Thích chat hỗ trợ 24/7 hoặc săn mã giảm giá năm đầu cho domain phụ.",
+          "pros": "Hệ sinh thái lớn, dễ dùng; lưu ý giá gia hạn cao hơn Spaceship/Cloudflare.",
+          "url": "https://www.namecheap.com/"
+        },
+        {
+          "name": "iNET (Domain .VN)",
+          "badge": "Tên miền Việt Nam",
+          "badgeCls": "badge-blue",
+          "price": "Theo biểu phí .vn / .com.vn",
+          "bestFor": "Khách hàng doanh nghiệp tại Việt Nam cần xuất hóa đơn VAT & đăng ký .vn.",
+          "pros": "Hỗ trợ tiếng Việt, hóa đơn VAT đầy đủ, tích hợp sẵn OnePanel.",
+          "url": "https://inet.vn/ten-mien"
+        }
+      ]
+    },
+    {
+      "id": "wp-hosting",
+      "title": "2. Hosting WordPress & cPanel (Khách tại Việt Nam & Quốc tế)",
+      "desc": "Chọn máy chủ đặt tại Việt Nam để tốc độ tải nhanh nhất cho khách trong nước; upload thẳng theme .zip hoặc thư mục HTML vào public_html.",
+      "items": [
+        {
+          "name": "AZDIGI",
+          "badge": "Khuyên dùng VN",
+          "badgeCls": "badge-green",
+          "price": "Từ ~30,000đ – 45,000đ / tháng",
+          "bestFor": "Web WordPress doanh nghiệp, bán hàng nhẹ cần tốc độ cao và tặng kèm plugin bản quyền.",
+          "pros": "LiteSpeed + Redis Cache, tặng kèm bộ theme/plugin bản quyền (tùy gói), hỗ trợ kỹ thuật tốt.",
+          "url": "https://azdigi.com/"
+        },
+        {
+          "name": "TinoHost",
+          "badge": "Giá sàn siêu rẻ",
+          "badgeCls": "badge-green",
+          "price": "Từ ~39,000đ – 43,000đ / tháng",
+          "bestFor": "Web cá nhân, landing page, shop nhỏ tiết kiệm chi phí tối đa.",
+          "pros": "NVMe RAID-10, LiteSpeed, sao lưu hằng ngày, nhiều khuyến mãi dài hạn.",
+          "url": "https://tino.vn/"
+        },
+        {
+          "name": "iNET Hosting",
+          "badge": "Dễ dùng cho khách VN",
+          "badgeCls": "badge-blue",
+          "price": "WP-H1 từ ~39,000đ / tháng",
+          "bestFor": "Bàn giao cho khách hàng Việt Nam tự quản trị qua giao diện tiếng Việt.",
+          "pros": "OnePanel thuần Việt, tối ưu WordPress/WooCommerce, xuất VAT đầy đủ.",
+          "url": "https://inet.vn/hosting"
+        },
+        {
+          "name": "Vietnix",
+          "badge": "Mạnh & Anti-DDoS",
+          "badgeCls": "badge-amber",
+          "price": "Từ ~67,000đ – 88,000đ / tháng",
+          "bestFor": "Website bán hàng WooCommerce lưu lượng khá lớn, cần chống DDoS & ổn định cao.",
+          "pros": "NVMe tốc độ cao, Anti-DDoS mạnh, hỗ trợ 24/7.",
+          "url": "https://vietnix.vn/"
+        },
+        {
+          "name": "Hostinger",
+          "badge": "Khách Quốc tế",
+          "badgeCls": "badge-gray",
+          "price": "Năm đầu ~$2.69–$2.99/th (gia hạn ~$10.99/th)",
+          "bestFor": "Website hướng tới người dùng nước ngoài, thích bảng điều khiển hPanel dễ thao tác.",
+          "pros": "Tặng domain năm đầu, datacenters toàn cầu. Lưu ý giá gia hạn tăng 3–4 lần.",
+          "url": "https://www.hostinger.com/"
+        }
+      ]
+    },
+    {
+      "id": "free-static",
+      "title": "3. Hosting Tĩnh Miễn phí (HTML/CSS/JS, React, Next.js, Astro)",
+      "desc": "Không cần mua host trả phí nếu web khách hàng là landing page, giới thiệu công ty, portfolio hoặc web tĩnh — chỉ cần trỏ domain riêng!",
+      "items": [
+        {
+          "name": "Cloudflare Pages",
+          "badge": "Băng thông ∞",
+          "badgeCls": "badge-green",
+          "price": "0đ (Miễn phí)",
+          "bestFor": "Tốt nhất cho cả web cá nhân lẫn web khách hàng thương mại.",
+          "pros": "Không giới hạn băng thông, SSL miễn phí, tối đa 100 custom domain/project.",
+          "url": "https://pages.cloudflare.com/"
+        },
+        {
+          "name": "GitHub Pages",
+          "badge": "Cực kỳ đơn giản",
+          "badgeCls": "badge-blue",
+          "price": "0đ (~100 GB/tháng)",
+          "bestFor": "Web tĩnh HTML/CSS/JS, tài liệu kỹ thuật, trang tham khảo.",
+          "pros": "Push Git là chạy, sửa trực tiếp trên web GitHub.",
+          "url": "https://pages.github.com/"
+        },
+        {
+          "name": "Netlify Free",
+          "badge": "Có sẵn Form",
+          "badgeCls": "badge-blue",
+          "price": "0đ (~100 GB credit/tháng)",
+          "bestFor": "Landing page khách hàng cần form liên hệ mà không muốn làm backend.",
+          "pros": "Kéo-thả deploy 30 giây, tích hợp sẵn Netlify Forms & SSL.",
+          "url": "https://www.netlify.com/"
+        },
+        {
+          "name": "Vercel Hobby",
+          "badge": "Tối ưu Next.js",
+          "badgeCls": "badge-gray",
+          "price": "0đ (phi thương mại)",
+          "bestFor": "Demo nhanh dự án React / Next.js / Astro (dùng cho khách thương mại cần gói Pro).",
+          "pros": "Trải nghiệm triển khai mượt nhất cho Next.js.",
+          "url": "https://vercel.com/"
+        }
+      ]
+    }
+  ]
+}

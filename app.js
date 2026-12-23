@@ -3,6 +3,7 @@
   var state = {
     templates: [],
     sources: [],
+    hosting: { note: "", groups: [] },
     favorites: loadFavorites(),
     tab: "gallery",
     chip: "all",
@@ -90,6 +91,8 @@
     var list = state.templates.filter(function (item) {
       if (state.tab === "favorites" && !isFav(item.id)) return false;
       if (state.chip === "zip" && downloadInfo(item).type !== "zip") return false;
+      if (state.chip === "wordpress" && item.technology !== "WordPress") return false;
+      if (state.chip === "html" && item.technology !== "HTML/CSS/JS" && item.technology !== "Bootstrap") return false;
       if (state.chip === "ecommerce" && item.category !== "E-commerce") return false;
       if (state.chip === "admin" && item.category !== "Admin Dashboard") return false;
       if (state.chip === "business" && item.category !== "Corporate") return false;
@@ -206,6 +209,43 @@
     }).join("");
   }
 
+  function renderHosting() {
+    if (state.hosting.note) $("hostingNote").textContent = state.hosting.note;
+    $("hostingGroups").innerHTML = (state.hosting.groups || []).map(function (g) {
+      return (
+        '<div class="hosting-group">' +
+          "<h3>" + esc(g.title) + "</h3>" +
+          '<p class="group-desc">' + esc(g.desc) + "</p>" +
+          '<div class="sources-grid">' +
+            (g.items || []).map(function (it) {
+              return (
+                '<article class="source-card">' +
+                  '<div class="badge-row"><span class="badge ' + esc(it.badgeCls || "badge-blue") + '">' + esc(it.badge) + "</span></div>" +
+                  "<h3>" + esc(it.name) + "</h3>" +
+                  '<div class="hosting-price">' + esc(it.price) + "</div>" +
+                  "<p><strong>Phù hợp:</strong> " + esc(it.bestFor) + "</p>" +
+                  '<div class="tpl-meta"><strong>Ưu điểm:</strong> ' + esc(it.pros) + "</div>" +
+                  '<a class="btn btn-primary btn-sm" href="' + esc(safeUrl(it.url)) + '" target="_blank" rel="noopener noreferrer">Mở trang đăng ký ↗</a>' +
+                "</article>"
+              );
+            }).join("") +
+          "</div>" +
+        "</div>"
+      );
+    }).join("");
+  }
+
+  function buildPublishHint(item) {
+    var tech = String(item.technology || "");
+    if (tech === "WordPress") {
+      return '<strong>Cách tinh chỉnh &amp; Publish (WordPress)</strong>Tải file <code>.zip</code> → nên tạo <b>Child Theme</b> (sửa CSS/màu/layout mà không mất khi update theme gốc) → <b>WP Admin → Giao diện → Themes → Upload Theme</b>. Gợi ý host VN: <a href="https://azdigi.com/" target="_blank" rel="noopener">AZDIGI</a>, <a href="https://tino.vn/" target="_blank" rel="noopener">TinoHost</a>, <a href="https://inet.vn/hosting" target="_blank" rel="noopener">iNET</a>.';
+    }
+    if (tech === "React" || tech === "Next.js" || tech === "Vue" || tech === "Angular" || tech === "Astro") {
+      return '<strong>Cách tinh chỉnh &amp; Publish (' + esc(tech) + ')</strong>Tải ZIP hoặc <code>git clone</code> → chạy <code>npm install</code> → sửa nội dung → <code>npm run build</code> → deploy miễn phí lên <a href="https://pages.cloudflare.com/" target="_blank" rel="noopener">Cloudflare Pages</a> (băng thông ∞) hoặc <a href="https://www.netlify.com/" target="_blank" rel="noopener">Netlify</a> rồi trỏ domain.';
+    }
+    return '<strong>Cách tinh chỉnh &amp; Publish (HTML / Bootstrap / Static)</strong>Tải ZIP → giải nén sửa chữ, ảnh, màu → up thẳng vào <code>public_html</code> trên cPanel/DirectAdmin, hoặc kéo-thả lên <a href="https://pages.cloudflare.com/" target="_blank" rel="noopener">Cloudflare Pages</a> / <a href="https://www.netlify.com/" target="_blank" rel="noopener">Netlify Drop</a> miễn phí SSL.';
+  }
+
   function openModal(id) {
     var item = state.templates.find(function (t) { return String(t.id) === String(id); });
     if (!item) return;
@@ -241,6 +281,7 @@
       ? "⚠️ Bắt buộc ghi công / giữ link tác giả ở footer. "
       : (item.licenseType === "OpenSource" ? "✓ Mã nguồn mở — vẫn cần giữ copyright header trong source & kiểm tra ảnh/font bên thứ ba. " : "ℹ️ Vui lòng mở trang gốc kiểm tra điều khoản trước khi dùng thương mại. ");
     $("mLicenseBox").textContent = warn + (item.licenseNote || "");
+    $("mPublishBox").innerHTML = buildPublishHint(item);
 
     var actions = "";
     if (dl.url) actions += '<a class="btn ' + dl.cls + '" href="' + esc(dl.url) + '" target="_blank" rel="noopener noreferrer">' + esc(dl.label) + "</a>";
@@ -270,16 +311,22 @@
 
   function switchTab(tab) {
     state.tab = tab;
-    ["tabGallery", "tabFavorites", "tabSources"].forEach(function (id) { $(id).classList.remove("active"); });
+    ["tabGallery", "tabFavorites", "tabSources", "tabHosting"].forEach(function (id) { $(id).classList.remove("active"); });
+    $("gallerySection").hidden = true;
+    $("sourcesSection").hidden = true;
+    $("hostingSection").hidden = true;
+
     if (tab === "sources") {
       $("tabSources").classList.add("active");
-      $("gallerySection").hidden = true;
       $("sourcesSection").hidden = false;
       renderSources();
+    } else if (tab === "hosting") {
+      $("tabHosting").classList.add("active");
+      $("hostingSection").hidden = false;
+      renderHosting();
     } else {
       $(tab === "favorites" ? "tabFavorites" : "tabGallery").classList.add("active");
       $("gallerySection").hidden = false;
-      $("sourcesSection").hidden = true;
       renderGallery();
     }
   }
@@ -288,6 +335,7 @@
   $("tabGallery").addEventListener("click", function () { switchTab("gallery"); });
   $("tabFavorites").addEventListener("click", function () { switchTab("favorites"); });
   $("tabSources").addEventListener("click", function () { switchTab("sources"); });
+  $("tabHosting").addEventListener("click", function () { switchTab("hosting"); });
   $("homeLink").addEventListener("click", function (e) { e.preventDefault(); switchTab("gallery"); });
 
   $("searchInput").addEventListener("input", function (e) { state.q = e.target.value; state.visibleCount = PAGE_STEP; renderGallery(); });
@@ -355,11 +403,13 @@
   // Load real data
   Promise.all([
     fetch("./data/templates.json").then(function (r) { return r.json(); }),
-    fetch("./data/sources.json").then(function (r) { return r.json(); })
+    fetch("./data/sources.json").then(function (r) { return r.json(); }),
+    fetch("./data/hosting.json").then(function (r) { return r.json(); }).catch(function () { return { groups: [] }; })
   ]).then(function (res) {
     var tplData = res[0];
     state.templates = tplData.templates || [];
     state.sources = res[1].sources || [];
+    state.hosting = res[2] || { groups: [] };
 
     var zipCount = state.templates.filter(function (x) { return downloadInfo(x).type === "zip"; }).length;
     $("heroStats").textContent = state.templates.length + " template thật từ " + state.sources.length + " nguồn · " + zipCount + " mẫu hỗ trợ tải ZIP trực tiếp.";
