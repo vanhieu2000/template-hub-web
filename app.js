@@ -1,9 +1,12 @@
 (function () {
+  var PAGE_STEP = 48;
   var state = {
     templates: [],
     sources: [],
     favorites: loadFavorites(),
     tab: "gallery",
+    chip: "all",
+    visibleCount: PAGE_STEP,
     q: "",
     category: "",
     tech: "",
@@ -86,6 +89,14 @@
     var q = state.q.trim().toLowerCase();
     var list = state.templates.filter(function (item) {
       if (state.tab === "favorites" && !isFav(item.id)) return false;
+      if (state.chip === "zip" && downloadInfo(item).type !== "zip") return false;
+      if (state.chip === "ecommerce" && item.category !== "E-commerce") return false;
+      if (state.chip === "admin" && item.category !== "Admin Dashboard") return false;
+      if (state.chip === "business" && item.category !== "Corporate") return false;
+      if (state.chip === "saas" && item.category !== "SaaS" && item.category !== "Landing Page") return false;
+      if (state.chip === "hospitality" && item.category !== "Restaurant" && item.category !== "Hotel / Travel") return false;
+      if (state.chip === "verticals" && item.category !== "Real Estate" && item.category !== "Education" && item.category !== "Healthcare") return false;
+      if (state.chip === "portfolio" && item.category !== "Portfolio" && item.category !== "Blog" && item.category !== "Documentation" && item.category !== "Personal Profile" && item.category !== "News / Magazine") return false;
       if (state.category && item.category !== state.category) return false;
       if (state.tech && item.technology !== state.tech) return false;
       if (state.source && item.source !== state.source) return false;
@@ -104,6 +115,7 @@
 
     if (state.sort === "name") list.sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); });
     else if (state.sort === "source") list.sort(function (a, b) { return String(a.source).localeCompare(String(b.source)); });
+    else if (state.sort === "stars") list.sort(function (a, b) { return (Number(b.stars) || 0) - (Number(a.stars) || 0); });
     else if (state.sort === "zip") {
       list.sort(function (a, b) {
         var az = downloadInfo(a).type === "zip" ? 0 : 1;
@@ -116,18 +128,26 @@
 
   function renderGallery() {
     var list = getFiltered();
-    $("resultsCount").textContent = list.length + " template";
+    var shown = list.slice(0, state.visibleCount);
+    $("resultsCount").textContent = "Đang hiện " + shown.length + " / " + list.length + " template";
     var grid = $("cardsGrid");
     var empty = $("emptyState");
+    var moreWrap = $("loadMoreWrap");
 
     if (list.length === 0) {
       grid.innerHTML = "";
       empty.hidden = false;
+      if (moreWrap) moreWrap.hidden = true;
       return;
     }
     empty.hidden = true;
+    if (moreWrap) {
+      var remaining = list.length - shown.length;
+      moreWrap.hidden = remaining <= 0;
+      if (remaining > 0) $("loadMoreBtn").textContent = "Xem thêm " + Math.min(PAGE_STEP, remaining) + " mẫu (còn " + remaining + ")";
+    }
 
-    grid.innerHTML = list.map(function (item) {
+    grid.innerHTML = shown.map(function (item) {
       var lic = licenseBadge(item);
       var dl = downloadInfo(item);
       var thumb = safeUrl(item.thumbnailUrl);
@@ -150,6 +170,7 @@
             '<div class="badge-row">' +
               '<span class="badge ' + lic.cls + '">' + esc(lic.text) + "</span>" +
               (dl.type === "zip" ? '<span class="badge badge-blue">ZIP trực tiếp</span>' : '<span class="badge badge-gray">Trang gốc</span>') +
+              (item.stars ? '<span class="badge badge-gray">★ ' + Number(item.stars).toLocaleString() + "</span>" : "") +
             "</div>" +
             '<div class="tpl-actions">' +
               (demo ? '<a class="btn btn-outline" href="' + esc(demo) + '" target="_blank" rel="noopener noreferrer">Xem Demo</a>' : "") +
@@ -269,16 +290,32 @@
   $("tabSources").addEventListener("click", function () { switchTab("sources"); });
   $("homeLink").addEventListener("click", function (e) { e.preventDefault(); switchTab("gallery"); });
 
-  $("searchInput").addEventListener("input", function (e) { state.q = e.target.value; renderGallery(); });
-  $("filterCategory").addEventListener("change", function (e) { state.category = e.target.value; renderGallery(); });
-  $("filterTech").addEventListener("change", function (e) { state.tech = e.target.value; renderGallery(); });
-  $("filterSource").addEventListener("change", function (e) { state.source = e.target.value; renderGallery(); });
-  $("filterDownload").addEventListener("change", function (e) { state.downloadType = e.target.value; renderGallery(); });
-  $("filterLicense").addEventListener("change", function (e) { state.license = e.target.value; renderGallery(); });
+  $("searchInput").addEventListener("input", function (e) { state.q = e.target.value; state.visibleCount = PAGE_STEP; renderGallery(); });
+  $("filterCategory").addEventListener("change", function (e) { state.category = e.target.value; state.visibleCount = PAGE_STEP; renderGallery(); });
+  $("filterTech").addEventListener("change", function (e) { state.tech = e.target.value; state.visibleCount = PAGE_STEP; renderGallery(); });
+  $("filterSource").addEventListener("change", function (e) { state.source = e.target.value; state.visibleCount = PAGE_STEP; renderGallery(); });
+  $("filterDownload").addEventListener("change", function (e) { state.downloadType = e.target.value; state.visibleCount = PAGE_STEP; renderGallery(); });
+  $("filterLicense").addEventListener("change", function (e) { state.license = e.target.value; state.visibleCount = PAGE_STEP; renderGallery(); });
   $("sortSelect").addEventListener("change", function (e) { state.sort = e.target.value; renderGallery(); });
 
+  $("quickChips").querySelectorAll(".chip").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      $("quickChips").querySelectorAll(".chip").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      state.chip = btn.getAttribute("data-chip");
+      state.visibleCount = PAGE_STEP;
+      renderGallery();
+    });
+  });
+
+  $("loadMoreBtn").addEventListener("click", function () {
+    state.visibleCount += PAGE_STEP;
+    renderGallery();
+  });
+
   $("resetFiltersBtn").addEventListener("click", function () {
-    state.q = ""; state.category = ""; state.tech = ""; state.source = ""; state.downloadType = ""; state.license = ""; state.sort = "default";
+    state.q = ""; state.chip = "all"; state.category = ""; state.tech = ""; state.source = ""; state.downloadType = ""; state.license = ""; state.sort = "default"; state.visibleCount = PAGE_STEP;
+    $("quickChips").querySelectorAll(".chip").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-chip") === "all"); });
     $("searchInput").value = "";
     ["filterCategory", "filterTech", "filterSource", "filterDownload", "filterLicense"].forEach(function (id) { $(id).value = ""; });
     $("sortSelect").value = "default";

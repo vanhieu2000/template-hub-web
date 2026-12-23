@@ -1,14 +1,84 @@
 {
   "sources": [
     {
+      "key": "gh-ecommerce",
+      "name": "GitHub - E-commerce & Shop",
+      "url": "https://github.com/search?q=ecommerce+website+template",
+      "method": "GitHub Search API",
+      "directZip": true,
+      "downloadMode": "Tải ZIP / Git Clone",
+      "licenseSummary": "Đọc SPDX từ GitHub (đa số MIT / Apache-2.0)",
+      "note": "Website bán hàng, giỏ hàng, storefront (Next.js, React, HTML/CSS, Tailwind)."
+    },
+    {
+      "key": "gh-admin-pos",
+      "name": "GitHub - Admin / POS / CRM",
+      "url": "https://github.com/search?q=admin+dashboard+pos+crm",
+      "method": "GitHub Search API",
+      "directZip": true,
+      "downloadMode": "Tải ZIP / Git Clone",
+      "licenseSummary": "Đọc SPDX từ GitHub (kiểm tra LICENSE từng repo)",
+      "note": "Dashboard quản trị, hệ thống POS bán hàng, quản lý tồn kho, CRM & ERP mã nguồn mở."
+    },
+    {
+      "key": "gh-business",
+      "name": "GitHub - Business & Corporate",
+      "url": "https://github.com/search?q=business+agency+website+template",
+      "method": "GitHub Search API",
+      "directZip": true,
+      "downloadMode": "Tải ZIP / Git Clone",
+      "licenseSummary": "Đọc SPDX từ GitHub",
+      "note": "Website công ty, agency, dịch vụ doanh nghiệp."
+    },
+    {
+      "key": "gh-saas",
+      "name": "GitHub - Landing & SaaS",
+      "url": "https://github.com/search?q=saas+landing+page+template",
+      "method": "GitHub Search API",
+      "directZip": true,
+      "downloadMode": "Tải ZIP / Git Clone",
+      "licenseSummary": "Đọc SPDX từ GitHub",
+      "note": "Landing page giới thiệu sản phẩm, startup, Tailwind & SaaS."
+    },
+    {
+      "key": "gh-hospitality",
+      "name": "GitHub - Restaurant & Travel",
+      "url": "https://github.com/search?q=restaurant+hotel+travel+website",
+      "method": "GitHub Search API",
+      "directZip": true,
+      "downloadMode": "Tải ZIP / Git Clone",
+      "licenseSummary": "Đọc SPDX từ GitHub",
+      "note": "Website nhà hàng, quán café, khách sạn & du lịch."
+    },
+    {
+      "key": "gh-verticals",
+      "name": "GitHub - Real Estate / Edu / Med",
+      "url": "https://github.com/search?q=real+estate+lms+hospital+website",
+      "method": "GitHub Search API",
+      "directZip": true,
+      "downloadMode": "Tải ZIP / Git Clone",
+      "licenseSummary": "Đọc SPDX từ GitHub",
+      "note": "Bất động sản, giáo dục / LMS, phòng khám & y tế."
+    },
+    {
+      "key": "gh-portfolio",
+      "name": "GitHub - Portfolio & Docs",
+      "url": "https://github.com/search?q=developer+portfolio+docs+template",
+      "method": "GitHub Search API",
+      "directZip": true,
+      "downloadMode": "Tải ZIP / Git Clone",
+      "licenseSummary": "Đọc SPDX từ GitHub",
+      "note": "Portfolio cá nhân, tài liệu kỹ thuật (Astro, Next.js, Hugo)."
+    },
+    {
       "key": "wordpress",
       "name": "WordPress Themes",
       "url": "https://wordpress.org/themes/",
-      "method": "REST API 1.2",
+      "method": "REST API 1.2 (theo ngành)",
       "directZip": true,
       "downloadMode": "Tải ZIP trực tiếp",
       "licenseSummary": "GPL-2.0-or-later (kiểm tra style.css/LICENSE gốc)",
-      "note": "Kho theme chính thức hơn 8,900 giao diện miễn phí có link ZIP trực tiếp từ downloads.wordpress.org."
+      "note": "Kho theme chính thức hơn 8,900 giao diện miễn phí (E-commerce, Business, Food, Education, News, Blog...)."
     },
     {
       "key": "startbootstrap",
@@ -18,7 +88,7 @@
       "directZip": true,
       "downloadMode": "Tải ZIP / Git Clone",
       "licenseSummary": "MIT License (Open Source)",
-      "note": "Các repo miễn phí chính thức trên GitHub org StartBootstrap, phù hợp dự án thương mại."
+      "note": "Toàn bộ repo Bootstrap/Angular miễn phí chính thức trên GitHub."
     },
     {
       "key": "hugothemes",
@@ -28,17 +98,7 @@
       "directZip": true,
       "downloadMode": "Tải ZIP / Git Clone",
       "licenseSummary": "Đọc trực tiếp từ theme.toml (đa số MIT / Apache-2.0)",
-      "note": "Danh mục chính thức từ gohugoio/hugoThemesSiteBuilder với 670+ repo theme mã nguồn mở."
-    },
-    {
-      "key": "github-search",
-      "name": "GitHub Templates",
-      "url": "https://github.com/topics/website-template",
-      "method": "GitHub Search API",
-      "directZip": true,
-      "downloadMode": "Tải ZIP / Git Clone",
-      "licenseSummary": "Theo SPDX từng repo (MIT / Apache-2.0 / Unknown)",
-      "note": "Tổng hợp repo template React, Next.js, Astro, Vue, Tailwind, Bootstrap nhiều sao trên GitHub."
+      "note": "Danh mục chính thức từ gohugoio/hugoThemesSiteBuilder."
     },
     {
       "key": "themewagon",
@@ -48,7 +108,7 @@
       "directZip": false,
       "downloadMode": "Trang tải gốc",
       "licenseSummary": "Hỗn hợp (kiểm tra rõ Free/Pro & attribution)",
-      "note": "Nhiều mẫu HTML5, Bootstrap 5, Tailwind và React miễn phí."
+      "note": "Nhiều mẫu HTML5, Bootstrap 5, Tailwind & React tham khảo."
     },
     {
       "key": "html5up",
@@ -58,7 +118,7 @@
       "directZip": false,
       "downloadMode": "Trang tải gốc (robots.txt)",
       "licenseSummary": "CC BY 3.0 (bắt buộc giữ credit footer)",
-      "note": "Template HTML5/CSS3 responsive nổi tiếng với chất lượng thiết kế rất cao."
+      "note": "Template HTML5/CSS3 responsive nổi tiếng về chất lượng thẩm mỹ."
     },
     {
       "key": "templatemo",

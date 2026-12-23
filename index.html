@@ -43,7 +43,7 @@
       <nav class="topbar-actions">
         <button type="button" class="nav-pill active" data-tab="gallery" id="tabGallery">Thư viện</button>
         <button type="button" class="nav-pill" data-tab="favorites" id="tabFavorites">Yêu thích (<span id="favCount">0</span>)</button>
-        <button type="button" class="nav-pill" data-tab="sources" id="tabSources">Nguồn (9)</button>
+        <button type="button" class="nav-pill" data-tab="sources" id="tabSources">Nguồn (15)</button>
         <button type="button" class="icon-btn" id="themeToggle" title="Chuyển Sáng/Tối" aria-label="Chuyển Sáng/Tối">
           <span class="theme-sun">☀️</span><span class="theme-moon">🌙</span>
         </button>
@@ -66,6 +66,18 @@
 
     <!-- Gallery & Favorites View -->
     <section id="gallerySection">
+      <div class="quick-chips" id="quickChips" role="group" aria-label="Lọc nhanh theo nhu cầu">
+        <button type="button" class="chip active" data-chip="all">Tất cả</button>
+        <button type="button" class="chip" data-chip="zip">⚡ Chỉ Tải ZIP 1 click</button>
+        <button type="button" class="chip" data-chip="ecommerce">🛒 Bán hàng (E-commerce)</button>
+        <button type="button" class="chip" data-chip="admin">📊 Quản lý / POS / Admin</button>
+        <button type="button" class="chip" data-chip="business">🏢 Kinh doanh / Công ty</button>
+        <button type="button" class="chip" data-chip="saas">🚀 Landing / SaaS</button>
+        <button type="button" class="chip" data-chip="hospitality">🍽 Nhà hàng / Du lịch</button>
+        <button type="button" class="chip" data-chip="verticals">🏥 Y tế / GD / BĐS</button>
+        <button type="button" class="chip" data-chip="portfolio">💼 Portfolio / Blog / Docs</button>
+      </div>
+
       <div class="filter-panel">
         <select id="filterCategory" aria-label="Lọc theo danh mục">
           <option value="">Tất cả danh mục</option>
@@ -91,9 +103,10 @@
         </select>
         <select id="sortSelect" aria-label="Sắp xếp">
           <option value="default">Mặc định</option>
+          <option value="zip">Ưu tiên tải ZIP</option>
+          <option value="stars">Nhiều sao GitHub</option>
           <option value="name">Tên A–Z</option>
           <option value="source">Theo nguồn</option>
-          <option value="zip">Ưu tiên tải ZIP</option>
         </select>
         <button type="button" class="btn btn-ghost btn-sm" id="resetFiltersBtn">Xóa lọc</button>
       </div>
@@ -104,6 +117,9 @@
       </div>
 
       <div class="cards-grid" id="cardsGrid"></div>
+      <div class="load-more-wrap" id="loadMoreWrap" hidden>
+        <button type="button" class="btn btn-outline" id="loadMoreBtn">Xem thêm</button>
+      </div>
       <div class="empty-state" id="emptyState" hidden>
         <h3>Không tìm thấy template phù hợp</h3>
         <p>Thử đổi từ khóa hoặc nhấn "Xóa lọc" để xem toàn bộ thư viện.</p>
@@ -113,7 +129,7 @@
     <!-- Sources View -->
     <section id="sourcesSection" hidden>
       <div class="section-intro">
-        <h2>9 Nguồn Website Template Miễn phí</h2>
+        <h2>15 Nguồn &amp; Nhóm Template Web Miễn phí</h2>
         <p>Tất cả dữ liệu đều lấy công khai từ API chính thức, repository GitHub hoặc cấu trúc HTML tôn trọng <code>robots.txt</code>. Không tự ý bịa license hay vượt chống bot.</p>
       </div>
       <div class="sources-grid" id="sourcesGrid"></div>
