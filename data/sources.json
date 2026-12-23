@@ -1,0 +1,94 @@
+{
+  "sources": [
+    {
+      "key": "wordpress",
+      "name": "WordPress Themes",
+      "url": "https://wordpress.org/themes/",
+      "method": "REST API 1.2",
+      "directZip": true,
+      "downloadMode": "Tải ZIP trực tiếp",
+      "licenseSummary": "GPL-2.0-or-later (kiểm tra style.css/LICENSE gốc)",
+      "note": "Kho theme chính thức hơn 8,900 giao diện miễn phí có link ZIP trực tiếp từ downloads.wordpress.org."
+    },
+    {
+      "key": "startbootstrap",
+      "name": "Start Bootstrap",
+      "url": "https://startbootstrap.com/",
+      "method": "GitHub Org API",
+      "directZip": true,
+      "downloadMode": "Tải ZIP / Git Clone",
+      "licenseSummary": "MIT License (Open Source)",
+      "note": "Các repo miễn phí chính thức trên GitHub org StartBootstrap, phù hợp dự án thương mại."
+    },
+    {
+      "key": "hugothemes",
+      "name": "Hugo Themes",
+      "url": "https://themes.gohugo.io/",
+      "method": "themes.txt + theme.toml",
+      "directZip": true,
+      "downloadMode": "Tải ZIP / Git Clone",
+      "licenseSummary": "Đọc trực tiếp từ theme.toml (đa số MIT / Apache-2.0)",
+      "note": "Danh mục chính thức từ gohugoio/hugoThemesSiteBuilder với 670+ repo theme mã nguồn mở."
+    },
+    {
+      "key": "github-search",
+      "name": "GitHub Templates",
+      "url": "https://github.com/topics/website-template",
+      "method": "GitHub Search API",
+      "directZip": true,
+      "downloadMode": "Tải ZIP / Git Clone",
+      "licenseSummary": "Theo SPDX từng repo (MIT / Apache-2.0 / Unknown)",
+      "note": "Tổng hợp repo template React, Next.js, Astro, Vue, Tailwind, Bootstrap nhiều sao trên GitHub."
+    },
+    {
+      "key": "themewagon",
+      "name": "ThemeWagon",
+      "url": "https://themewagon.com/",
+      "method": "WP REST API",
+      "directZip": false,
+      "downloadMode": "Trang tải gốc",
+      "licenseSummary": "Hỗn hợp (kiểm tra rõ Free/Pro & attribution)",
+      "note": "Nhiều mẫu HTML5, Bootstrap 5, Tailwind và React miễn phí."
+    },
+    {
+      "key": "html5up",
+      "name": "HTML5 UP",
+      "url": "https://html5up.net/",
+      "method": "HTML Selector JSON",
+      "directZip": false,
+      "downloadMode": "Trang tải gốc (robots.txt)",
+      "licenseSummary": "CC BY 3.0 (bắt buộc giữ credit footer)",
+      "note": "Template HTML5/CSS3 responsive nổi tiếng với chất lượng thiết kế rất cao."
+    },
+    {
+      "key": "templatemo",
+      "name": "TemplateMo",
+      "url": "https://templatemo.com/",
+      "method": "HTML Selector JSON",
+      "directZip": false,
+      "downloadMode": "Trang tải gốc (robots.txt)",
+      "licenseSummary": "Free personal & commercial use",
+      "note": "Hơn 600 mẫu HTML/CSS miễn phí đa dạng ngành nghề."
+    },
+    {
+      "key": "bootstrapmade",
+      "name": "BootstrapMade",
+      "url": "https://bootstrapmade.com/",
+      "method": "HTML Selector JSON",
+      "directZip": false,
+      "downloadMode": "Trang tải gốc",
+      "licenseSummary": "Miễn phí nếu giữ footer attribution",
+      "note": "Template Bootstrap hiện đại cho doanh nghiệp, landing page và dashboard."
+    },
+    {
+      "key": "htmldesign",
+      "name": "HTML Design",
+      "url": "https://html.design/",
+      "method": "HTML Selector JSON",
+      "directZip": false,
+      "downloadMode": "Trang tải gốc",
+      "licenseSummary": "Thường yêu cầu ghi công footer",
+      "note": "Kho mẫu HTML, Bootstrap, Next.js đa dạng lĩnh vực."
+    }
+  ]
+}
